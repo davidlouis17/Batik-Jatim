@@ -1,0 +1,31 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('batiks', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('origin')->nullable();
+            $table->longText('philosophy')->nullable();
+            $table->string('image')->nullable();
+            $table->string('link_ecommerce')->nullable();
+            $table->string('instagram')->nullable();
+            $table->string('facebook')->nullable();
+            $table->string('tiktok')->nullable();
+            $table->string('website')->nullable();
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->timestamps();
+            $table->index(['name', 'origin']);
+        });
+    }
+    public function down(): void
+    {
+        Schema::dropIfExists('batiks');
+    }
+};
